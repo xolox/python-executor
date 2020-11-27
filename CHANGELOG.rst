@@ -222,7 +222,7 @@ I've also added Python 3.7 to the supported and tested Python releases.
 ------------------------------
 
 - Bug fix: Merged pull request `#14`_ to make ``ionice_command`` compatible
-  with older ``ionice`` versions not supporting the ``--class`` option.
+  with older :man:`ionice` versions not supporting the ``--class`` option.
 
 - Lots of commit noise to debug Python 2.6 support on Travis CI. I'm not sure
   why I still bother...
@@ -351,7 +351,7 @@ Added support for Python callbacks in ``context.cleanup()``.
 ----------------------------
 
 - Rename ``ChangeRoot*`` to ``SecureChangeRoot*`` to avoid an upcoming name collision (backwards incompatible!).
-- Added support for command execution in chroots using the ``chroot`` command.
+- Added support for command execution in chroots using the :man:`chroot` command.
 - Reduced code duplication of ``&&`` logic.
 
 .. _Release 17.0: https://github.com/xolox/python-executor/compare/16.1...17.0
@@ -374,8 +374,8 @@ Bug fix: Allow explicitly setting ``ionice=None``.
 `Release 16.0`_ (2017-04-13)
 ----------------------------
 
-- Make it very easy to use ``ionice``.
-- Add simple wrapper for ``which`` (``context.find_program()``).
+- Make it very easy to use :man:`ionice`.
+- Add simple wrapper for :man:`which` (``context.find_program()``).
 - Avoid nested shell in ``context.prepare_interactive_shell()``.
 - Don't add trailing ``--`` in ``ChangeRootCommand.command_line``.
 - Change default working directory in chroots (backwards incompatible, although
@@ -397,7 +397,7 @@ Bug fix: Allow explicitly setting ``ionice=None``.
 `Release 15.0`_ (2016-12-20)
 ----------------------------
 
-- Added support for command execution in chroots using ``schroot``.
+- Added support for command execution in chroots using :man:`schroot`.
 - Added experimental support for nested contexts.
 
 .. _Release 15.0: https://github.com/xolox/python-executor/compare/14.1...15.0
@@ -492,8 +492,8 @@ Added support for ``start_event`` and ``finish_event`` callbacks.
 `Release 10.0`_ (2016-06-01)
 ----------------------------
 
-Large refactoring concerning ``executor`` / ``proc`` separation of concerns,
-backwards incompatible!
+Large refactoring concerning :pypi:`executor` / :pypi:`proc` separation of
+concerns, backwards incompatible!
 
 In executor 7.7 the process management functionality was decoupled from
 external command execution in order to re-use the process management
@@ -550,7 +550,7 @@ express whether they need to and/or will be connected to an interactie terminal.
 `Release 9.9`_ (2016-04-21)
 ---------------------------
 
-Bug fix: Preserve environment variables when using ``sudo``.
+Bug fix: Preserve environment variables when using :man:`sudo`.
 
 .. _Release 9.9: https://github.com/xolox/python-executor/compare/9.8...9.9
 
@@ -585,7 +585,7 @@ Make remote commands optional (stdin only is a valid use case).
 `Release 9.5`_ (2016-04-03)
 ---------------------------
 
-Provide contexts shortcuts for various ``test`` program invocations.
+Provide contexts shortcuts for various :man:`test` program invocations.
 
 .. _Release 9.5: https://github.com/xolox/python-executor/compare/9.4...9.5
 
@@ -609,7 +609,7 @@ Automatically get the SSH username from the given SSH alias when available
 `Release 9.2`_ (2016-03-22)
 ---------------------------
 
-Improved ``RemoteContext.cpu_count`` (by adding a fallback for ``nproc``).
+Improved ``RemoteContext.cpu_count`` (by adding a fallback for :man:`nproc`).
 
 .. _Release 9.2: https://github.com/xolox/python-executor/compare/9.1...9.2
 
@@ -630,7 +630,7 @@ Bug fix: Proper error messages for ``RemoteCommandNotFound``.
 `Release 9.0`_ (2016-02-20)
 ---------------------------
 
-- Backwards incompatible: Removed ``fakeroot`` → ``sudo`` fallback behavior.
+- Backwards incompatible: Removed :man:`fakeroot` → :man:`sudo` fallback behavior.
 - Added more documentation of the ``uid`` and ``user`` options.
 - Documented tested interpreters with trove classifiers.
 
@@ -639,7 +639,7 @@ Bug fix: Proper error messages for ``RemoteCommandNotFound``.
 `Release 8.4`_ (2016-02-20)
 ---------------------------
 
-- Make it possible to run commands as specific users (via ``sudo``).
+- Make it possible to run commands as specific users (via :man:`sudo`).
 - Add Python 3.5 to tested versions and document support.
 - Refactored ``setup.py`` script, add trove classifiers.
 - Moved Sphinx customizations to humanfriendly_ package.
@@ -732,7 +732,7 @@ Better process management, decoupled from ``ExternalCommand``.
 ---------------------------
 
 - Decompose ``executor.which()`` and add Windows support.
-- Disable capturing in pytest.ini (because it breaks ``sudo`` tests).
+- Disable capturing in pytest.ini (because it breaks :man:`sudo` tests).
 
 .. _Release 7.2: https://github.com/xolox/python-executor/compare/7.1.1...7.2
 
@@ -805,7 +805,7 @@ Make it possible to terminate command pools.
 -----------------------------
 
 - Bug fix: Make ``CommandPool.collect()`` resumable after failing commands.
-- Enable intersphinx mapping from ``executor`` to ``property-manager``.
+- Enable intersphinx mapping from :pypi:`executor` to :pypi:`property-manager`.
 - Removed minor (trivial) code duplication from ``CommandPool.run()``.
 - Renamed 'construct' to 'initialize' where applicable: A constructor in Python
   is called ``__new__()`` and overriding it is the exception, not the norm.
@@ -1096,7 +1096,7 @@ output and error streams.
 `Release 1.3`_ (2014-06-07)
 ---------------------------
 
-- Added support for ``fakeroot``.
+- Added support for :man:`fakeroot`.
 - Added a ``which()`` function.
 - Submit test coverage from Travis CI to Coveralls.
 

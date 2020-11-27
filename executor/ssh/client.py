@@ -1,7 +1,7 @@
 # Programmer friendly subprocess wrapper.
 #
 # Author: Peter Odding <peter@peterodding.com>
-# Last Change: November 19, 2020
+# Last Change: November 27, 2020
 # URL: https://executor.readthedocs.io
 
 """
@@ -72,10 +72,10 @@ SSH_PROGRAM_NAME = 'ssh'
 
 SSH_ERROR_STATUS = 255
 """
-The exit status used by the ``ssh`` program if an error occurred (an integer).
+The exit status used by the :man:`ssh` program if an error occurred (an integer).
 
 Used by :attr:`RemoteCommand.error_message` and
-:attr:`RemoteCommand.error_type` to distinguish when the ``ssh`` program itself
+:attr:`RemoteCommand.error_type` to distinguish when the :man:`ssh` program itself
 fails and when a remote command fails.
 """
 
@@ -136,14 +136,14 @@ def foreach(hosts, *command, **options):
 
         - :exc:`RemoteCommandFailed` if :attr:`.delay_checks` is disabled (not
           the default) and an SSH connection was successful but the remote
-          command failed (the exit code of the ``ssh`` command was neither zero
-          nor 255). Use the keyword argument ``check=False`` to disable raising
-          of this exception.
+          command failed (the exit code of the :man:`ssh` command was neither
+          zero nor 255). Use the keyword argument ``check=False`` to disable
+          raising of this exception.
 
         - :exc:`RemoteConnectFailed` if :attr:`.delay_checks` is disabled (not
           the default) and an SSH connection failed (the exit code of the
-          ``ssh`` command is 255). Use the keyword argument ``check=False`` to
-          disable raising of this exception.
+          :man:`ssh` command is 255). Use the keyword argument ``check=False``
+          to disable raising of this exception.
 
     .. note:: The :func:`foreach()` function enables the :attr:`.check` and
               :attr:`.delay_checks` options by default in an attempt to make it
@@ -459,8 +459,8 @@ class RemoteCommand(RemoteAccount, ExternalCommand):
         however reading back the property you'll just get
         :data:`.DEFAULT_WORKING_DIRECTORY`. This is because the superclass
         :class:`.ExternalCommand` uses :attr:`directory` as the local working
-        directory for the ``ssh`` command, and a remote working directory isn't
-        guaranteed to also exist on the local system.
+        directory for the :man:`ssh` command, and a remote working directory
+        isn't guaranteed to also exist on the local system.
         """
         return DEFAULT_WORKING_DIRECTORY
 
@@ -556,10 +556,10 @@ class RemoteCommand(RemoteAccount, ExternalCommand):
         The following description is quoted from `man ssh_config`_:
 
           Gives the verbosity level that is used when logging messages from
-          ``ssh``. The possible values are: QUIET, FATAL, ERROR, INFO, VERBOSE,
-          DEBUG, DEBUG1, DEBUG2, and DEBUG3. The default is INFO. DEBUG and
-          DEBUG1 are equivalent. DEBUG2 and DEBUG3 each specify higher levels
-          of verbose output.
+          :man:`ssh`. The possible values are: QUIET, FATAL, ERROR, INFO,
+          VERBOSE, DEBUG, DEBUG1, DEBUG2, and DEBUG3. The default is INFO.
+          DEBUG and DEBUG1 are equivalent. DEBUG2 and DEBUG3 each specify
+          higher levels of verbose output.
         """
         return 'info'
 
@@ -588,7 +588,7 @@ class RemoteCommand(RemoteAccount, ExternalCommand):
         strings 'yes', 'no' and 'ask'. The following description is quoted from
         `man ssh_config`_:
 
-          If this flag is set to "yes", ``ssh`` will never automatically add
+          If this flag is set to "yes", :man:`ssh` will never automatically add
           host keys to the ``~/.ssh/known_hosts`` file, and refuses to connect
           to hosts whose host key has changed. This provides maximum protection
           against trojan horse attacks, though it can be annoying when the

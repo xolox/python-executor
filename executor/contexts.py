@@ -1,7 +1,7 @@
 # Programmer friendly subprocess wrapper.
 #
 # Author: Peter Odding <peter@peterodding.com>
-# Last Change: May 14, 2020
+# Last Change: November 27, 2020
 # URL: https://executor.readthedocs.io
 
 r"""
@@ -567,7 +567,7 @@ class AbstractContext(PropertyManager):
                   :attr:`~AbstractContext.parent` is set to the context where
                   the chroots were found.
         :raises: :exc:`~executor.ExternalCommandFailed` (or a subclass) when
-                 the ``schroot`` program isn't installed or the ``schroot
+                 the :man:`schroot` program isn't installed or the ``schroot
                  --list`` command fails.
         """
         for entry in self.capture(SCHROOT_PROGRAM_NAME, '--list').splitlines():
@@ -588,7 +588,7 @@ class AbstractContext(PropertyManager):
                              required.
         :returns: A list of strings with absolute pathnames.
 
-        This method is a simple wrapper around ``which``.
+        This method is a simple wrapper around :man:`which`.
         """
         return self.capture('which', program_name, *args, check=False).splitlines()
 
@@ -710,8 +710,8 @@ class AbstractContext(PropertyManager):
 
         This method uses ``find -mindepth 1 -maxdepth 1 -print0`` to list
         directory entries instead of going for the more obvious choice ``ls
-        -A1`` because ``find`` enables more reliable parsing of command output
-        (with regards to whitespace).
+        -A1`` because :man:`find` enables more reliable parsing of command
+        output (with regards to whitespace).
         """
         listing = self.capture('find', directory, '-mindepth', '1', '-maxdepth', '1', '-print0')
         return [os.path.basename(fn) for fn in listing.split('\0') if fn]

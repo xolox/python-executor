@@ -3,7 +3,7 @@
 # Programmer friendly subprocess wrapper.
 #
 # Author: Peter Odding <peter@peterodding.com>
-# Last Change: November 19, 2020
+# Last Change: November 27, 2020
 # URL: https://executor.readthedocs.io
 
 """
@@ -88,9 +88,9 @@ The default shell used to evaluate shell expressions (a string).
 
 This variable isn't based on the ``$SHELL`` environment variable because:
 
-1. Shells like ``sh``, ``dash``, ``bash`` and ``zsh`` all have their own
-   subtly incompatible semantics.
-2. People regularly use shells like ``fish`` as their default login shell :-).
+1. Shells like :man:`sh`, :man:`dash`, :man:`bash` and :man:`zsh` all have
+   their own subtly incompatible semantics.
+2. People regularly use shells like :man:`fish` as their default login shell :-).
 
 At an interactive prompt this is no problem (advanced users have obviously
 learned to context switch) but when you're writing source code the last thing
@@ -105,7 +105,7 @@ you want to worry about is which shell is going to evaluate your commands! The
 
 Apart from these two things nothing else is expected from the default shell so
 you're free to customize it if you really want to write your shell commands in
-``fish`` or ``zsh`` syntax :-).
+:man:`fish` or :man:`zsh` syntax :-).
 """
 
 COMMAND_NOT_FOUND_CODES = (errno.ENOENT,)
@@ -484,9 +484,9 @@ class ExternalCommand(ControllableProcess):
           prefixed to the command line generated here.
 
         - If :attr:`fakeroot` or :attr:`sudo` is set the respective command
-          name is prefixed to the command line generated here (``sudo`` is only
-          prefixed when the current process doesn't already have super user
-          privileges).
+          name is prefixed to the command line generated here (:man:`sudo` is
+          only prefixed when the current process doesn't already have super
+          user privileges).
 
         - If :attr:`ionice` is set the appropriate command is prefixed to the
           command line generated here.
@@ -648,12 +648,12 @@ class ExternalCommand(ControllableProcess):
     @mutable_property
     def fakeroot(self):
         """
-        Run the external command under ``fakeroot``.
+        Run the external command under :man:`fakeroot`.
 
         If this option is :data:`True` (not the default) and the current
         process doesn't have `superuser privileges`_ the external command is
-        run with ``fakeroot``. If the ``fakeroot`` program is not installed the
-        external command will fail.
+        run with :man:`fakeroot`. If the :man:`fakeroot` program is not
+        installed the external command will fail.
 
         .. _superuser privileges: http://en.wikipedia.org/wiki/Superuser#Unix_and_Unix-like
         """
@@ -772,8 +772,8 @@ class ExternalCommand(ControllableProcess):
         """
         Whether the external command has been terminated (a boolean).
 
-        :data:`True` if the external command was terminated using ``SIGTERM``
-        (e.g. by :func:`~executor.process.ControllableProcess.terminate()`),
+        :data:`True` if the external command was terminated using :mod:`SIGTERM <signal>`
+        (for example by :func:`~executor.process.ControllableProcess.terminate()`),
         :data:`False` otherwise.
         """
         return abs(self.returncode) == signal.SIGTERM if self.is_finished and self.returncode < 0 else False
@@ -1131,14 +1131,14 @@ class ExternalCommand(ControllableProcess):
     @mutable_property
     def sudo(self):
         """
-        Whether ``sudo`` should be used to gain superuser privileges.
+        Whether :man:`sudo` should be used to gain superuser privileges.
 
         If this option is :data:`True` (not the default) and the current
         process doesn't have `superuser privileges`_ the external command is
-        run with ``sudo`` to ensure that the external command runs with
+        run with :man:`sudo` to ensure that the external command runs with
         superuser privileges.
 
-        The use of this option assumes that the ``sudo`` command is
+        The use of this option assumes that the :man:`sudo` command is
         available.
         """
         return False
@@ -1146,11 +1146,11 @@ class ExternalCommand(ControllableProcess):
     @property
     def sudo_command(self):
         """
-        The ``sudo`` command used to change privileges (a list of strings).
+        The :man:`sudo` command used to change privileges (a list of strings).
 
         This option looks at the :attr:`sudo`, :attr:`uid` and :attr:`user`
         properties to decide whether :attr:`command` should be run using
-        ``sudo`` or not. If it should then a prefix for :attr:`command` is
+        :man:`sudo` or not. If it should then a prefix for :attr:`command` is
         constructed from :attr:`sudo`, :attr:`uid`, :attr:`user` and/or
         :attr:`environment` and returned. Some examples:
 
@@ -1218,7 +1218,7 @@ class ExternalCommand(ControllableProcess):
         :data:`None`) the external command is prefixed with ``sudo -u #UID`` to
         run the command as a different user than the current user.
 
-        The use of this option assumes that the ``sudo`` command is
+        The use of this option assumes that the :man:`sudo` command is
         available.
         """
 
@@ -1231,7 +1231,7 @@ class ExternalCommand(ControllableProcess):
         external command is prefixed with ``sudo -u USER`` to run the command
         as a different user than the current user.
 
-        The use of this option assumes that the ``sudo`` command is
+        The use of this option assumes that the :man:`sudo` command is
         available.
         """
 

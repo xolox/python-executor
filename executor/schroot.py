@@ -1,7 +1,7 @@
 # Programmer friendly subprocess wrapper.
 #
 # Author: Peter Odding <peter@peterodding.com>
-# Last Change: June 10, 2017
+# Last Change: November 27, 2020
 # URL: https://executor.readthedocs.io
 
 """
@@ -28,7 +28,7 @@ from executor import DEFAULT_WORKING_DIRECTORY, ExternalCommand
 logger = logging.getLogger(__name__)
 
 SCHROOT_PROGRAM_NAME = 'schroot'
-"""The name of the ``schroot`` program (a string)."""
+"""The name of the :man:`schroot` program (a string)."""
 
 DEFAULT_NAMESPACE = 'chroot'
 """

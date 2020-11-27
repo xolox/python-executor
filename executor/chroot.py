@@ -1,7 +1,7 @@
 # Programmer friendly subprocess wrapper.
 #
 # Author: Peter Odding <peter@peterodding.com>
-# Last Change: May 13, 2020
+# Last Change: November 27, 2020
 # URL: https://executor.readthedocs.io
 
 """
@@ -89,12 +89,12 @@ class ChangeRootCommand(ExternalCommand):
     @mutable_property
     def chroot_command(self):
         """
-        The command used to run the ``chroot`` program.
+        The command used to run the :man:`chroot` program.
 
         This is a list of strings, by default the list contains just
         :data:`CHROOT_PROGRAM_NAME`. The :attr:`chroot`, :attr:`chroot_group`
-        and :attr:`chroot_user` properties also influence the `chroot` command
-        line used.
+        and :attr:`chroot_user` properties also influence the :man:`chroot`
+        command line used.
         """
         return [CHROOT_PROGRAM_NAME]
 
@@ -177,9 +177,9 @@ class ChangeRootCommand(ExternalCommand):
         string 'root', :data:`False` otherwise.
 
         This overrides :attr:`.ExternalCommand.have_superuser_privileges` to
-        ensure that ``sudo`` isn't used inside the chroot unless it's really
+        ensure that :man:`sudo` isn't used inside the chroot unless it's really
         necessary. This is important because not all chroot environments have
-        ``sudo`` installed and failing due to a lack of ``sudo`` when we're
-        already running as ``root`` is just stupid :-).
+        :man:`sudo` installed and failing due to a lack of :man:`sudo` when
+        we're already running as ``root`` is just stupid :-).
         """
         return self.chroot_user in (0, '0', 'root')
