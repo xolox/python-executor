@@ -1,7 +1,7 @@
 # Programmer friendly subprocess wrapper.
 #
 # Author: Peter Odding <peter@peterodding.com>
-# Last Change: March 2, 2020
+# Last Change: November 27, 2020
 # URL: https://executor.readthedocs.io
 
 """
@@ -113,20 +113,28 @@ class ControllableProcess(PropertyManager):
         """
         Wait until the process ends or the timeout expires.
 
-        :param timeout: The number of seconds to wait for the process to
-                        terminate after we've asked it nicely (defaults
-                        to zero which means we wait indefinitely).
-        :param use_spinner: Whether or not to display an interactive spinner
-                            on the terminal (using :class:`~humanfriendly.Spinner`)
-                            to explain to the user what they are waiting for:
+        :param timeout:
 
-                            - :data:`True` enables the spinner,
-                            - :data:`False` disables the spinner,
-                            - :data:`None` (the default) means the spinner is
-                              enabled when the program is connected to an
-                              interactive terminal, otherwise it's disabled.
-        :returns: A :class:`~humanfriendly.Timer` object telling you how long
-                  it took to wait for the process.
+            The number of seconds to wait for the process to terminate after
+            we've asked it nicely (defaults to zero which means we wait
+            indefinitely).
+
+        :param use_spinner:
+
+            Whether or not to display an interactive spinner on the terminal
+            (using :class:`~humanfriendly.terminal.spinners.Spinner`) to
+            explain to the user what they are waiting for:
+
+            - :data:`True` enables the spinner,
+            - :data:`False` disables the spinner,
+            - :data:`None` (the default) means the spinner is enabled when the
+              program is connected to an interactive terminal, otherwise it's
+              disabled.
+
+        :returns:
+
+            A :class:`~humanfriendly.Timer` object telling you how long it took
+            to wait for the process.
         """
         with Timer(resumable=True) as timer:
             with Spinner(interactive=use_spinner, timer=timer) as spinner:

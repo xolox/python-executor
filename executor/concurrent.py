@@ -1,7 +1,7 @@
 # Programmer friendly subprocess wrapper.
 #
 # Author: Peter Odding <peter@peterodding.com>
-# Last Change: May 14, 2020
+# Last Change: November 27, 2020
 # URL: https://executor.readthedocs.io
 
 """
@@ -183,8 +183,9 @@ class CommandPool(PropertyManager):
 
         - The value :data:`False` unconditionally disables the spinner.
 
-        - A :class:`.Spinner` object can be provided by the caller, giving them
-          the chance to configure how the spinner behaves.
+        - A :class:`~humanfriendly.terminal.spinners.Spinner` object can be
+          provided by the caller, this provides a way to configure in detail
+          how the spinner behaves.
         """
         return None
 
@@ -253,7 +254,7 @@ class CommandPool(PropertyManager):
         self.commands.append((identifier, command))
 
     def get_spinner(self, timer):
-        """Get a :class:`.Spinner` to be used by :func:`run()`."""
+        """Get a :class:`~humanfriendly.terminal.spinners.Spinner` to be used by :func:`run()`."""
         if isinstance(self.spinner, Spinner):
             return self.spinner
         else:
