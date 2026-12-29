@@ -3,7 +3,7 @@
 # Programmer friendly subprocess wrapper.
 #
 # Author: Peter Odding <peter@peterodding.com>
-# Last Change: November 27, 2020
+# Last Change: December 29, 2026
 # URL: https://executor.readthedocs.io
 
 """
@@ -52,6 +52,7 @@ import sys
 import tempfile
 
 # External dependencies.
+from humanfriendly.compat import quote as original_quote
 from humanfriendly.text import compact, concatenate, format, pluralize
 from humanfriendly.terminal import connected_to_terminal
 from property_manager import (
@@ -1985,9 +1986,10 @@ def quote(*args):
     """
     Quote a string or a sequence of strings to be used as command line argument(s).
 
-    This function is a simple wrapper around :func:`shlex.quote()` which
-    adds support for quoting sequences of strings (lists and tuples). For
-    example the following calls are all equivalent::
+    This function is a simple wrapper around :func:`humanfriendly.compat.quote()`
+    (an alias for :func:`shlex.quote()`) which adds support for quoting sequences
+    of strings (lists and tuples). For example the following calls are all
+    equivalent::
 
       >>> from executor import quote
       >>> quote('echo', 'argument with spaces')
@@ -2005,7 +2007,7 @@ def quote(*args):
     else:
         value = args[0]
         if not isinstance(value, (list, tuple)):
-            return shlex.quote(value)
+            return original_quote(value)
     return ' '.join(map(quote, value))
 
 

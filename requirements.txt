@@ -1,5 +1,5 @@
-coloredlogs >= 3.5
+coloredlogs >= 15.0.2
 fasteners >= 0.14.1
-humanfriendly >= 8.0
+humanfriendly >= 10.1
 property-manager >= 3.0
 six >= 1.9.0
