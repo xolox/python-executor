@@ -1,7 +1,7 @@
 # Automated tests for the `executor' module.
 #
 # Author: Peter Odding <peter@peterodding.com>
-# Last Change: May 14, 2020
+# Last Change: December 5, 2026
 # URL: https://executor.readthedocs.io
 
 """
@@ -1168,7 +1168,7 @@ class ExecutorTestCase(TestCase):
                 assert not context.is_readable(random_file)
                 assert not context.is_writable(random_file)
         # Make sure our cleanup callback was invoked correctly.
-        assert cleanup_callback.called_with(42, keyword='value')
+        cleanup_callback.assert_called_with(42, keyword='value')
         # Make sure the file has been removed (__exit__).
         assert not context.exists(random_file)
         # Test context.capture().
