@@ -68,7 +68,7 @@ from six import string_types, text_type
 from executor.process import ControllableProcess
 
 # Semi-standard module versioning.
-__version__ = '23.2'
+__version__ = '23.3'
 
 # Initialize a logger.
 logger = logging.getLogger(__name__)

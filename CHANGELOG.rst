@@ -11,6 +11,41 @@ to `semantic versioning`_.
 .. _Keep a Changelog: http://keepachangelog.com/
 .. _semantic versioning: http://semver.org/
 
+`Release 23.3`_ (2026-12-29)
+----------------------------
+
+**Python 3.13 compatibility:** Bug fix release to replace :func:`pipes.quote()`
+with :func:`shlex.quote()` based on a conditional import provided by my
+:pypi:`humanfriendly` package.
+
+In `#26`_ Viktoria Angelova suggested switching :func:`pipes.quote()` for
+:func:`shlex.quote()` and I merged the PR as a way of giving credit because
+it's definitely the correct fix 👍.
+
+However the same fix recently went into my :pypi:`humanfriendly` package which
+also received the same conditional import and I'd like to minimize the number
+of such conditional imports, the reasoning being that if :pypi:`humanfriendly`
+had contained this "fix" all along, my other projects wouldn't have needed a
+fix at all, except for a dependency bump, which end-users are free to do anyway
+with the open-ended installation requirements I tend to use in my projects.
+
+**Miscellaneous changes:** Some other minor "project maintenance" style changes
+sneaked into this release, none of them directly affecting the functionality of
+code used by callers of the :pypi:`executor` project:
+
+- Documentation: Adopt ``:man:'…'`` and ``:pypi:'…'`` roles provided by my
+  :pypi:`humanfriendly` package.
+
+- Fix several broken Sphinx references, causing warnings on Sphinx builds.
+
+- Test suite fix: Change ``assert called_with()`` to ``assert_called_with()``.
+
+- Updated the Tox configuration to add cPython 3.9, 3.10, 3.11, 3.12, 3.13 and
+  PyPy 3 and remove cPython 2.7 and 3.6 and PyPy 2.7.
+
+.. _Release 23.3: https://github.com/xolox/python-executor/compare/23.2...23.3
+.. _#26: https://github.com/xolox/python-executor/pull/26
+
 `Release 23.2`_ (2020-11-19)
 ----------------------------
 
