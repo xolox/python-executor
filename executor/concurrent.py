@@ -1,7 +1,7 @@
 # Programmer friendly subprocess wrapper.
 #
 # Author: Peter Odding <peter@peterodding.com>
-# Last Change: November 27, 2020
+# Last Change: September 30, 2021
 # URL: https://executor.readthedocs.io
 
 """
@@ -241,6 +241,7 @@ class CommandPool(PropertyManager):
             identifier = len(self.commands) + 1
         # Configure logging of command output?
         if self.logs_directory:
+            # TODO Make this easier to reuse?
             if log_file is None:
                 log_file = '%s.log' % identifier
             pathname = os.path.join(self.logs_directory, log_file)
