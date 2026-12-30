@@ -1421,11 +1421,6 @@ class ExternalCommand(ControllableProcess):
                   cwd=self.directory,
                   env=os.environ.copy())
         kw['env'].update(self.environment)
-        # Prepare the command's standard input/output/error streams.
-        kw['stdin'] = self.stdin_stream.prepare_input()
-        kw['stdout'] = self.stdout_stream.prepare_output(self.stdout_file, self.capture)
-        kw['stderr'] = (subprocess.STDOUT if self.merge_streams else
-                        self.stderr_stream.prepare_output(self.stderr_file, self.capture_stderr))
         if self.retry and not self.asynchronous:
             # Retry a failing synchronous command.
             while True:
@@ -1464,6 +1459,12 @@ class ExternalCommand(ControllableProcess):
                 # the limit on the number of retries is reached and stop
                 # retrying when the `retry_event' callback returns False.
                 return
+        # Prepare streams for each attempt because cleanup() closes the
+        # null device handles used by the previous attempt.
+        kw['stdin'] = self.stdin_stream.prepare_input()
+        kw['stdout'] = self.stdout_stream.prepare_output(self.stdout_file, self.capture)
+        kw['stderr'] = (subprocess.STDOUT if self.merge_streams else
+                        self.stderr_stream.prepare_output(self.stderr_file, self.capture_stderr))
         # Lightweight reset of internal state.
         for name in 'error_type', 'pid', 'returncode', 'subprocess':
             delattr(self, name)

@@ -667,6 +667,16 @@ class ExecutorTestCase(TestCase):
             assert cmd.retry_count == 4
             assert cmd.returncode == 0
 
+    def test_retry_with_redirected_streams(self):
+        """Reopen the null device when retrying a non-interactive command."""
+        with TemporaryDirectory() as directory:
+            script = self.create_retry_script(directory)
+            cmd = ExternalCommand(script, retry=True, retry_limit=1, shell=False,
+                                  tty=False, really_silent=True)
+            cmd.start()
+            assert cmd.retry_count == 1
+            assert cmd.returncode == 0
+
     def test_retry_limit(self):
         """Check that failing commands aren't retried indefinitely."""
         with TemporaryDirectory() as directory:
